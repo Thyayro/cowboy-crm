@@ -5,13 +5,16 @@ import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { cn } from "@/lib/utils";
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
+const geist = Geist({ subsets: ['latin'], variable: '--font-sans' });
 
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Cowboy CRM",
-  description: "CRM focado em campanhas, SDR e pós-venda de consórcio",
+  title: "Cowboy CRM | Galactic Frontier",
+  description: "CRM de Comando Tático para Operações de Consórcio",
+  icons: {
+    icon: "/logo.png",
+  },
 };
 
 export default function RootLayout({
@@ -20,12 +23,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="pt-BR" suppressHydrationWarning className={cn("font-sans", geist.variable)}>
-      <body className={inter.className}>
+    <html lang="pt-BR" suppressHydrationWarning className={cn("dark", geist.variable)}>
+      <body
+        suppressHydrationWarning
+        className={cn(inter.className, "antialiased selection:bg-primary/30 selection:text-primary")}
+      >
         <ThemeProvider>
-          <div className="flex h-screen overflow-hidden" style={{ background: "var(--background)" }}>
+          <div className="relative flex h-screen overflow-hidden bg-background text-foreground transition-all duration-700 grid-bg">
+            {/* Global Galactic Effects */}
+            <div className="crt-overlay" />
+
             <Sidebar />
-            <main className="flex-1 overflow-auto">
+
+            <main className="flex-1 overflow-auto relative">
+              <div className="scanlines" />
               {children}
             </main>
           </div>

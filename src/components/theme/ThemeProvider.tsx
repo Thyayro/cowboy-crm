@@ -7,7 +7,7 @@ type Theme = "light" | "dark";
 const ThemeContext = createContext<{
   theme: Theme;
   toggleTheme: () => void;
-}>({ theme: "light", toggleTheme: () => {} });
+}>({ theme: "light", toggleTheme: () => { } });
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<Theme>("light");
@@ -20,6 +20,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     const initial = saved || preferred;
     setTheme(initial);
     document.documentElement.classList.toggle("dark", initial === "dark");
+    // Ensure body also gets the class for certain component behaviors
+    document.body.classList.toggle("dark", initial === "dark");
   }, []);
 
   const toggleTheme = () => {
@@ -27,6 +29,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       const next = prev === "light" ? "dark" : "light";
       localStorage.setItem("cowboy-theme", next);
       document.documentElement.classList.toggle("dark", next === "dark");
+      document.body.classList.toggle("dark", next === "dark");
       return next;
     });
   };
